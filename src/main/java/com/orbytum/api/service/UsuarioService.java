@@ -65,7 +65,6 @@ public class UsuarioService {
                 pageSize);
     }
 
-    /** Edita os dados cadastrais (senha não é alterada aqui). */
     @Transactional
     public UsuarioResponse atualizar(Long id, EditUsuarioRequest request) {
         Usuario usuario = usuarioRepository.findById(id)
@@ -80,7 +79,6 @@ public class UsuarioService {
             if (emUso) {
                 throw new EmailJaCadastradoErro("Já existe um usuário cadastrado com este e-mail");
             }
-            // O e-mail também é o login: credenciais e usuário precisam mudar juntos
             credenciaisLoginRepository.findByEmail(emailAtual).ifPresent(c -> {
                 c.setEmail(novoEmail);
                 credenciaisLoginRepository.save(c);
@@ -95,7 +93,6 @@ public class UsuarioService {
         return toResponse(usuarioRepository.save(usuario));
     }
 
-    /** Inativa o usuário e o login; o filtro JWT recusa credenciais inativas, então o acesso cai na hora. */
     @Transactional
     public void inativar(Long id) {
         Usuario usuario = usuarioRepository.findById(id)

@@ -55,10 +55,6 @@ public class LembreteService {
 
     private static final Logger logger = LoggerFactory.getLogger(LembreteService.class);
 
-    /**
-     * Ordem cronológica pela próxima ocorrência: primeiro o que ainda vai acontecer (do mais
-     * próximo ao mais distante), depois o que já passou (do mais recente ao mais antigo).
-     */
     private static final Comparator<LembreteResponse> ORDEM_CRONOLOGICA = (a, b) -> {
         boolean aEncerrado = a.status() == StatusLembrete.ENCERRADO;
         boolean bEncerrado = b.status() == StatusLembrete.ENCERRADO;
@@ -236,7 +232,6 @@ public class LembreteService {
         LocalDateTime fim = dataFim != null ? dataFim.atTime(LocalTime.MAX) : null;
         boolean gestor = isGestorDoGrupo(grupoId, solicitante);
 
-        // Busca sem filtro de tipo para que os totais por tipo reflitam a pesquisa inteira
         List<LembreteResponse> pesquisados = eventoRepository
                 .filtrarPorGrupo(grupoId, buscaTrim, inicio, fim, projetoId, gestor,
                         solicitante.getId(), Pageable.unpaged())
@@ -287,10 +282,6 @@ public class LembreteService {
                 .toList();
     }
 
-    /**
-     * Exporta os lembretes/eventos ativos do grupo em formato iCalendar (.ics).
-     * O arquivo inclui recorrência (RRULE), local, link, organizador e participantes.
-     */
     @Transactional(readOnly = true)
     public byte[] exportarIcs(Long grupoId, String emailLogado) {
         return gerarIcs(grupoId, usuarioAutenticado(emailLogado));
@@ -423,7 +414,6 @@ public class LembreteService {
         Evento evento = buscarEntidade(id);
         validarAcessoAoGrupo(evento.getGrupo().getId(), solicitante);
         if (!isAdmin(solicitante)) {
-            // colaborador é somente leitura; lembrete de projeto exige acesso ao projeto
             if (grupoAcessoService.isColaborador(evento.getGrupo().getId(), solicitante.getId())
                     || (evento.getProjeto() != null && grupoAcessoService.isColaboradorDoProjeto(
                             evento.getProjeto().getId(), solicitante.getId()))) {
@@ -525,10 +515,6 @@ public class LembreteService {
                 || grupoAcessoService.isLider(grupoId, solicitante.getId());
     }
 
-    /**
-     * Resolve o escopo do lembrete a partir do projeto e do booleano "paraGrupoInteiro".
-     * Em atualizações, quando ambos são nulos, o escopo atual é mantido.
-     */
     private Projeto resolverProjetoDoLembrete(
             Grupo grupo,
             Long projetoId,

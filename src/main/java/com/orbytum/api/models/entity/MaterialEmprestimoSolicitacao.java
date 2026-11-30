@@ -57,7 +57,6 @@ public class MaterialEmprestimoSolicitacao {
 
     private LocalDateTime dthResposta;
 
-    /** Líder do grupo que aprovou a primeira etapa (ou que criou a solicitação). */
     @ManyToOne(fetch = FetchType.LAZY)
     private Usuario aprovadorLider;
 

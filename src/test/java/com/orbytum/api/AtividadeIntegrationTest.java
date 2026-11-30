@@ -40,12 +40,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Sem {@code @Transactional} de classe: a fixture e commitada em {@code @BeforeEach} e os
- * testes chamam o service sem transacao ambiente. Assim o unico escopo de persistencia vem das
- * anotacoes de {@code AtividadeService}, que e exatamente o que valida o carregamento de
- * {@code responsavel} (LAZY) nos caminhos de leitura.
- */
 @SpringBootTest
 public class AtividadeIntegrationTest {
 

@@ -17,10 +17,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.stream.Collectors;
 
-/*
- * Toda exceção precisa ser tratada aqui: sem handler, o Spring encaminha o erro para /error,
- * rota que a configuração de segurança bloqueia, e o cliente recebe um 403 vazio no lugar do erro real.
- */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -168,7 +164,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
-    /** Falha de validação dos DTOs (@NotBlank, @Size…), em JSON (@RequestBody) ou multipart (@ModelAttribute). */
     @ExceptionHandler(BindException.class)
     public ResponseEntity<ErroResponse> handleValidacao(BindException ex) {
         String mensagem = ex.getBindingResult().getFieldErrors().stream()
@@ -188,7 +183,6 @@ public class GlobalExceptionHandler {
                 "Não foi possível ler os dados enviados. Verifique os campos informados.", System.currentTimeMillis()));
     }
 
-    /** Restrições do banco (tamanho de coluna, unicidade, chave estrangeira…) que escaparam da validação. */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErroResponse> handleIntegridade(DataIntegrityViolationException ex) {
         log.warn("Violação de integridade: {}", ex.getMostSpecificCause().getMessage());
@@ -200,7 +194,6 @@ public class GlobalExceptionHandler {
                 .body(new ErroResponse(HttpStatus.BAD_REQUEST.value(), mensagem, System.currentTimeMillis()));
     }
 
-    /** Último recurso: erros do Spring mantêm o status próprio (404, 405…); o resto vira 500. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponse> handleInesperado(Exception ex) {
         if (ex instanceof ErrorResponse respostaSpring) {

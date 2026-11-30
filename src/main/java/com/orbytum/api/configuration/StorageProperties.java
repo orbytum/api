@@ -12,11 +12,6 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "orbytum.storage")
 public class StorageProperties {
 
-    /**
-     * auto: tenta S3 e cai para o banco em caso de falha.
-     * s3: usa S3, respeitando fallback-enabled.
-     * database: usa somente o PostgreSQL.
-     */
     private StorageProvider provider = StorageProvider.AUTO;
 
     private boolean fallbackEnabled = true;

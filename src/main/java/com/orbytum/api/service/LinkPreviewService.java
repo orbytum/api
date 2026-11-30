@@ -99,7 +99,6 @@ public class LinkPreviewService {
                 }
             }
         } catch (IOException ignored) {
-            // Host não resolvido: deixa o jsoup tentar e reportar a falha.
         }
 
         return false;

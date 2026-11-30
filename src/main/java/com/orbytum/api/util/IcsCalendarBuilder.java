@@ -11,13 +11,6 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Gera um arquivo iCalendar (RFC 5545) com os lembretes/eventos de um grupo.
- *
- * <p>As datas são exportadas como "floating time" (sem sufixo Z), pois o sistema
- * armazena {@link LocalDateTime} sem fuso horário. Assim o cliente de calendário
- * interpreta o horário no fuso local do usuário.</p>
- */
 public final class IcsCalendarBuilder {
 
     private static final String CRLF = "\r\n";
@@ -27,13 +20,6 @@ public final class IcsCalendarBuilder {
     private IcsCalendarBuilder() {
     }
 
-    /**
-     * Monta o conteúdo do arquivo .ics.
-     *
-     * @param nomeCalendario nome exibido na agenda externa (normalmente o nome do grupo)
-     * @param eventos        lembretes/eventos ativos do grupo
-     * @return bytes do arquivo em UTF-8
-     */
     public static byte[] gerar(String nomeCalendario, List<Evento> eventos) {
         StringBuilder ics = new StringBuilder();
 
@@ -137,10 +123,6 @@ public final class IcsCalendarBuilder {
         return valor != null && !valor.isBlank();
     }
 
-    /**
-     * Escapa os caracteres especiais de texto definidos na RFC 5545 e normaliza
-     * quebras de linha para {@code \n}.
-     */
     static String escapar(String valor) {
         if (valor == null) {
             return "";
@@ -154,10 +136,6 @@ public final class IcsCalendarBuilder {
                 .replace(",", "\\,");
     }
 
-    /**
-     * Adiciona uma linha respeitando o limite de 75 octetos por linha física.
-     * Linhas maiores são dobradas; as continuações começam com um espaço.
-     */
     private static void adicionarLinha(StringBuilder ics, String linha) {
         byte[] bytes = linha.getBytes(StandardCharsets.UTF_8);
         if (bytes.length <= 75) {
@@ -175,7 +153,7 @@ public final class IcsCalendarBuilder {
             if (octetos + tamanho > 75) {
                 ics.append(atual).append(CRLF).append(' ');
                 atual.setLength(0);
-                octetos = 1; // o espaço inicial da continuação também conta
+                octetos = 1;
             }
 
             atual.append(caractere);

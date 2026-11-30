@@ -92,7 +92,6 @@ public class AtividadeService {
         atividade.setStatus(statusInicial);
         Atividade salva = atividadeRepository.save(atividade);
 
-        // Um projeto planejado passa a "Em Andamento" assim que recebe a sua primeira atividade.
         if (projeto.getStatus() == ProjetoStatus.PLANEJADO) {
             projeto.setStatus(ProjetoStatus.EM_ANDAMENTO);
             projetoService.save(projeto);
@@ -140,7 +139,6 @@ public class AtividadeService {
 
         validarAcessoAoGrupo(grupoId, solicitante);
         validarNaoColaborador(atividade.getProjeto(), solicitante);
-        // só quem participa do projeto (ou o gere) movimenta as atividades dele
         validarPodeEscreverNoProjeto(atividade.getProjeto(), solicitante);
 
         if (atividade.getStatus() == AtividadeStatus.AGUARDANDO_APROVACAO
@@ -155,7 +153,6 @@ public class AtividadeService {
                     "Transição de status inválida: " + atividade.getStatus() + " -> " + novoStatus);
         }
 
-        // o pesquisador conclui sozinho; encerrar continua restrito ao líder do grupo ou do projeto
         if (novoStatus == AtividadeStatus.ENCERRADA) {
             validarGestorDoProjeto(atividade.getProjeto(), solicitante);
         }

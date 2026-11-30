@@ -31,7 +31,7 @@ class TipoRecorrenciaTest {
 
     @Test
     void semanalMantemODiaDaSemana() {
-        LocalDateTime base = LocalDateTime.of(2026, 8, 19, 14, 0); // quarta
+        LocalDateTime base = LocalDateTime.of(2026, 8, 19, 14, 0);
         assertEquals(LocalDateTime.of(2026, 10, 21, 14, 0), TipoRecorrencia.SEMANAL.proximaOcorrencia(base, agora));
     }
 

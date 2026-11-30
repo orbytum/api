@@ -79,11 +79,6 @@ public class GrupoAcessoService {
                 .isPresent();
     }
 
-    /**
-     * Regra central de gestão de projeto:
-     * admin (tratado pelo chamador) / líder do grupo / líder do projeto.
-     * Colaborador no grupo nunca gerencia.
-     */
     public boolean podeGerenciarProjeto(Long projetoId, Long usuarioId) {
         if (projetoId == null || usuarioId == null) {
             return false;
@@ -138,10 +133,6 @@ public class GrupoAcessoService {
         }
     }
 
-    /**
-     * Leitura de um projeto (dados, participantes, atividades, publicações e solicitações):
-     * administrador, líder do grupo ou participante do projeto (líder, pesquisador ou colaborador).
-     */
     public boolean podeAcessarProjeto(Long projetoId, Long usuarioId) {
         if (projetoId == null || usuarioId == null) {
             return false;
@@ -159,7 +150,6 @@ public class GrupoAcessoService {
         }
     }
 
-    /** Colaborador (no grupo ou no projeto) tem acesso somente de leitura. */
     public void validarPodeEscreverNoProjeto(Long projetoId, Long usuarioId) {
         Long grupoId = projetoXUsuarioRepository.findGrupoIdByProjetoId(projetoId).orElse(null);
         if ((grupoId != null && isColaborador(grupoId, usuarioId)) || isColaboradorDoProjeto(projetoId, usuarioId)) {

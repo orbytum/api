@@ -96,7 +96,6 @@ public class SolicitacaoService {
                 .dthSolicitacao(LocalDateTime.now())
                 .build();
 
-        // Quando o próprio Líder do grupo solicita, a primeira etapa é dispensada.
         if (liderDoGrupo) {
             registrarAprovacaoDoLider(solicitacao, usuario);
         } else {
@@ -114,7 +113,6 @@ public class SolicitacaoService {
         return mapearParaResponse(solicitacaoRepository.save(solicitacao));
     }
 
-    /** Todas as solicitações do sistema; exclusivo do administrador, que decide a segunda etapa. */
     @Transactional(readOnly = true)
     public List<SolicitacaoResponse> listarTodas(String emailLogado) {
         Usuario usuario = buscarUsuario(emailLogado);
@@ -126,7 +124,6 @@ public class SolicitacaoService {
                 .toList();
     }
 
-    /** Solicitações do grupo: administrador e Líder do grupo veem todas; os demais, as dos seus projetos. */
     @Transactional(readOnly = true)
     public List<SolicitacaoResponse> listarPorGrupo(Long grupoId, String emailLogado) {
         Usuario usuario = buscarUsuario(emailLogado);
@@ -204,7 +201,6 @@ public class SolicitacaoService {
 
         Long grupoId = solicitacao.getProjeto().getGrupo().getId();
 
-        // Primeira etapa: o Líder do grupo aprova e encaminha ao administrador.
         if (solicitacao.getStatus() == SolicitacaoStatus.PENDENTE) {
             if (!grupoAcessoService.isLider(grupoId, usuario.getId())) {
                 throw new AccessDeniedException("A primeira aprovação da solicitação cabe ao Líder do grupo");
@@ -213,7 +209,6 @@ public class SolicitacaoService {
             return mapearParaResponse(solicitacaoRepository.save(solicitacao));
         }
 
-        // Segunda etapa: o administrador decide.
         if (solicitacao.getStatus() != SolicitacaoStatus.AGUARDANDO_ADMINISTRADOR) {
             throw new IllegalArgumentException("Esta solicitação não está aguardando aprovação");
         }
@@ -344,10 +339,6 @@ public class SolicitacaoService {
         solicitacao.setDthAprovacaoLider(LocalDateTime.now());
     }
 
-    /**
-     * Pendente: o autor ou o Líder do grupo alteram/cancelam.
-     * Aguardando administrador: somente o Líder do grupo, que já a aprovou.
-     */
     private void validarPermissaoAlteracao(MaterialEmprestimoSolicitacao solicitacao, Usuario usuario) {
         SolicitacaoStatus status = solicitacao.getStatus();
         if (status != SolicitacaoStatus.PENDENTE && status != SolicitacaoStatus.AGUARDANDO_ADMINISTRADOR) {

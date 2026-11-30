@@ -27,7 +27,6 @@ class JwtUtilTest {
         usuario = User.withUsername("pesquisador@teste.com").password("x").authorities(List.of()).build();
     }
 
-    /** JSON do payload (segunda parte do JWT), sem depender de biblioteca de JSON. */
     private String payload(String token) {
         return new String(Base64.getUrlDecoder().decode(token.split("\\.")[1]), StandardCharsets.UTF_8);
     }

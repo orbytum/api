@@ -76,7 +76,6 @@ class AtividadeServiceTest {
         solicitante = new Usuario(20L, "Solicitante", EMAIL, "2", "Ms",
                 LocalDateTime.now(), true, credenciaisSolicitante);
         lenient().when(usuarioService.findByEmail(EMAIL)).thenReturn(Optional.of(solicitante));
-        // por padrão o solicitante participa do projeto (pesquisador comum)
         lenient().when(grupoAcessoService.isMembroDoProjeto(anyLong(), anyLong())).thenReturn(true);
         lenient().when(grupoAcessoService.podeAcessarProjeto(anyLong(), anyLong())).thenReturn(true);
         lenient().when(atividadeRepository.save(any(Atividade.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -339,7 +338,6 @@ class AtividadeServiceTest {
         assertEquals(5L, response.get(0).projetoId());
         assertEquals(5L, response.get(1).projetoId());
         verify(atividadeRepository).findAllAtivasPorGrupo(1L);
-        // A flag é calculada uma única vez por projeto
         verify(atividadeRepository, times(1))
                 .countByProjetoIdAndStatusInAndIsAtivoTrue(anyLong(), any());
     }

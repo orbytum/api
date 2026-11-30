@@ -88,7 +88,6 @@ public class GrupoService {
         return grupoRepository.findAllByCriadorAndIsAtivoTrue(criador);
     }
 
-    /** Lista todos os grupos ativos: qualquer administrador gerencia todos os grupos de pesquisa. */
     public Page<Grupo> listarGrupos(CredenciaisLogin adminLogado, int page, int size, String nome, String usuario) {
         int pageIndex = Math.max(0, page - 1);
         int pageSize = size > 0 ? size : 10;
@@ -148,7 +147,6 @@ public class GrupoService {
             );
             convite.setNivel(NivelMembro.LIDER);
             convite.setLimiteUso(1);
-            // Nominal: só quem se cadastrar com este e-mail pode usar o convite de líder.
             convite.setEmailConvidado(emailLider);
             conviteGrupoRepository.save(convite);
 
@@ -448,7 +446,6 @@ public class GrupoService {
                 .toList();
     }
 
-    /** Rótulo do perfil no grupo, derivado do nível (o antigo papel Coordenador não existe mais). */
     private static String rotuloDoPerfil(NivelMembro nivel) {
         if (nivel == null) {
             return "Pesquisador";
@@ -460,7 +457,6 @@ public class GrupoService {
         };
     }
 
-    /** Membros de um grupo só são visíveis ao administrador e ao líder do grupo. */
     private void validarAdminOuLiderDoGrupo(Long grupoId) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         CredenciaisLogin credenciais = credenciaisLoginService.findByEmail(email)
@@ -499,7 +495,6 @@ public class GrupoService {
         );
     }
 
-    /** Qualquer administrador pode gerenciar qualquer grupo de pesquisa, independentemente de quem o criou. */
     private void validarPermissaoAdmin(Grupo grupo) {
         String emailAdminLogado = SecurityContextHolder.getContext().getAuthentication().getName();
         CredenciaisLogin adminLogado = credenciaisLoginService.findByEmail(emailAdminLogado)

@@ -54,7 +54,6 @@ public class ConviteController {
             @PathVariable String token,
             Authentication authentication
     ) {
-        // A rota é pública (convites por link); a sessão, quando existe, identifica o convidado.
         String emailLogado = authentication != null
                 && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken)

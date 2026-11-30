@@ -108,7 +108,6 @@ public class DatabaseStorageService {
         if (original == null || original.isBlank()) {
             return "arquivo";
         }
-        // Evita caminhos enviados pelo cliente.
         return original.replace("\\", "/").replaceAll(".*/", "");
     }
 

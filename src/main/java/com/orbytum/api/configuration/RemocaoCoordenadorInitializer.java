@@ -10,12 +10,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * O perfil Coordenador foi removido (os perfis passam a ser Líder do grupo, Líder de projeto,
- * Pesquisador e Colaborador). Como o Flyway está desativado e o esquema é mantido pelo Hibernate,
- * esta rotina converte os registros antigos na inicialização, antes de qualquer acesso, e recria as
- * restrições CHECK das colunas de nível sem o valor COORDENADOR. É idempotente; espelha a migração V12.
- */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RequiredArgsConstructor

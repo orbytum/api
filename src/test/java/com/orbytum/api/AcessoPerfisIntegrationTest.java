@@ -52,10 +52,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Regras de acesso por perfil: convites só pelo administrador, leitura de projeto restrita a quem tem acesso,
- * membros do grupo visíveis só ao líder do grupo e colaborador somente leitura.
- */
 @SpringBootTest
 class AcessoPerfisIntegrationTest {
 
@@ -143,15 +139,11 @@ class AcessoPerfisIntegrationTest {
                 new UsernamePasswordAuthenticationToken(email, null, List.of()));
     }
 
-    // ---------------------------------------------------------------- convites
-
     @Test
     void liderDoGrupoNaoAdicionaMembros() {
         assertThrows(SemPermissaoConvidarErro.class, () -> conviteService.gerarConviteGrupo(
                 new GerarConviteGrupoRequest(grupo.getId(), List.of(), 5, 1, null, NivelMembro.PESQUISADOR), LIDER));
     }
-
-    // ---------------------------------------------------------------- leitura de projetos
 
     @Test
     void cadaIntegranteVeApenasOsProjetosDeQueParticipa() {
@@ -189,8 +181,6 @@ class AcessoPerfisIntegrationTest {
                 () -> atividadeService.listarPorProjeto(projetoB.getId(), 1, 10, PESQUISADOR));
     }
 
-    // ---------------------------------------------------------------- membros do grupo
-
     @Test
     void membrosDoGrupoSoParaOLider() {
         logarComo(PESQUISADOR);
@@ -199,8 +189,6 @@ class AcessoPerfisIntegrationTest {
         logarComo(LIDER);
         assertEquals(4, grupoService.listarPesquisadores(grupo.getId(), 1, 50, null).totalElements());
     }
-
-    // ---------------------------------------------------------------- colaborador somente leitura
 
     @Test
     void colaboradorNaoMarcaFavorito() {

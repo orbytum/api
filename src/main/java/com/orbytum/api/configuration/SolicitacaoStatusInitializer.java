@@ -12,11 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-/**
- * A aprovação das solicitações passou a ter duas etapas (status AGUARDANDO_ADMINISTRADOR). Como o
- * esquema é mantido pelo Hibernate em modo update, a restrição CHECK criada para a coluna de status
- * não é atualizada sozinha; esta rotina a recria a partir dos valores do enum. É idempotente.
- */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RequiredArgsConstructor

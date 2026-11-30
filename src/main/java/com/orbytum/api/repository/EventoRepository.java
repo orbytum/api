@@ -60,7 +60,6 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
                     SELECT pxu.projeto.id FROM ProjetoXUsuario pxu
                     WHERE pxu.usuario.id = :usuarioId AND pxu.isAtivo = true))
             """)
-    /** `busca` nunca deve ser nulo (use "" para sem filtro): parâmetro String nulo vira bytea no PostgreSQL. */
     Page<Evento> filtrarPorGrupo(
             @Param("grupoId") Long grupoId,
             @Param("busca") String busca,

@@ -136,7 +136,6 @@ public class ProjetoFachada {
         if (!veTodos) {
             grupoAcessoService.validarMembro(grupoId, solicitante.getId());
         }
-        // fora o líder do grupo, cada integrante vê apenas os projetos de que participa
         return projetoService.findAllAtivosByGrupoId(grupoId)
                 .stream()
                 .filter(p -> veTodos || grupoAcessoService.isMembroDoProjeto(p.getId(), solicitante.getId()))

@@ -35,10 +35,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Fluxo da solicitação: o líder do projeto solicita, o Líder do grupo aprova a primeira etapa e o
- * administrador decide; quando o solicitante já é o Líder do grupo, a primeira etapa é dispensada.
- */
 @SpringBootTest
 class SolicitacaoFluxoIntegrationTest {
 
@@ -113,7 +109,6 @@ class SolicitacaoFluxoIntegrationTest {
         assertEquals(SolicitacaoStatus.PENDENTE, criada.status());
         assertEquals("Diárias de campo", criada.titulo());
 
-        // O administrador não pula a primeira etapa.
         assertThrows(AccessDeniedException.class, () -> solicitacaoService.aprovar(criada.id(), ADMIN));
 
         SolicitacaoResponse aprovadaPeloLider = solicitacaoService.aprovar(criada.id(), LIDER_GRUPO);
@@ -121,7 +116,6 @@ class SolicitacaoFluxoIntegrationTest {
         assertEquals("Líder do grupo", aprovadaPeloLider.aprovadorLiderNome());
         assertFalse(aprovadaPeloLider.isAprovada());
 
-        // Na segunda etapa, o Líder do grupo não decide de novo.
         assertThrows(AccessDeniedException.class, () -> solicitacaoService.aprovar(criada.id(), LIDER_GRUPO));
 
         SolicitacaoResponse decidida = solicitacaoService.aprovar(criada.id(), ADMIN);

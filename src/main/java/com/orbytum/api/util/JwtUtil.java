@@ -88,10 +88,6 @@ public class JwtUtil {
     /** Dados do link de assinatura da agenda de um grupo (REQ-069). */
     public record TokenCalendario(Long usuarioId, Long grupoId) {}
 
-    /**
-     * Gera o token do link de assinatura da agenda. É assinado com uma chave derivada,
-     * diferente da usada no login, para que não possa ser usado como token de acesso à API.
-     */
     public String gerarTokenCalendario(Long usuarioId, Long grupoId) {
         return Jwts.builder()
                 .claim("uid", usuarioId)
@@ -101,7 +97,6 @@ public class JwtUtil {
                 .compact();
     }
 
-    /** Lança {@link io.jsonwebtoken.JwtException} se o token for inválido. */
     public TokenCalendario lerTokenCalendario(String token) {
         Claims claims = Jwts.parser().verifyWith(chaveCalendario()).build()
                 .parseSignedClaims(token).getPayload();

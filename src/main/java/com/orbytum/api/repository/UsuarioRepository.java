@@ -16,7 +16,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByEmail(String email);
 
-    /** Lista usuários ativos; administradores não são listados. `busca` nunca deve ser nulo (use "" para sem filtro): parâmetro String nulo vira bytea no PostgreSQL. */
     @Query("""
             SELECT u FROM Usuario u
             WHERE u.isAtivo = true
