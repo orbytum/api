@@ -74,6 +74,10 @@ public class NoticiaService {
                 request.dataFimExibicao());
         noticia.setProjetos(resolverProjetos(grupo.getId(), request.projetoIds()));
 
+        if (grupoAcessoService.isLider(grupo.getId(), autor.getId())) {
+            marcarComoAprovada(noticia, autor);
+        }
+
         Noticia salva = noticiaRepository.save(noticia);
         return toResponse(salva);
     }
@@ -118,6 +122,11 @@ public class NoticiaService {
             throw new NoticiaNaoPendenteErro("Somente notícias pendentes podem ser aprovadas.");
         }
 
+        marcarComoAprovada(noticia, solicitante);
+        return toResponse(noticiaRepository.save(noticia));
+    }
+
+    private void marcarComoAprovada(Noticia noticia, Usuario aprovador) {
         LocalDateTime agora = LocalDateTime.now();
         if (noticia.getDataFimExibicao() == null) {
             noticia.setDataFimExibicao(agora.plusDays(prazoExibicaoDias));
@@ -125,11 +134,9 @@ public class NoticiaService {
         validarPeriodoExibicao(noticia.getDataInicioExibicao(), noticia.getDataFimExibicao());
 
         noticia.setStatus(NoticiaStatus.APROVADA);
-        noticia.setAprovador(solicitante);
+        noticia.setAprovador(aprovador);
         noticia.setDthAprovacao(agora);
         noticia.setMotivoRejeicao(null);
-
-        return toResponse(noticiaRepository.save(noticia));
     }
 
     @Transactional

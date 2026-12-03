@@ -155,6 +155,21 @@ public class NoticiaIntegrationTest {
     }
 
     @Test
+    void noticiaDoLiderDoGrupoJaNasceAprovada() {
+        NoticiaResponse criada = noticiaService.criar(
+                new CreateNoticiaRequest(grupo.getId(), "Aviso do líder", "Conteúdo da notícia", "https://ref.com", "Tecnologia", null, null, null),
+                LIDER_EMAIL);
+
+        assertEquals(NoticiaStatus.APROVADA, criada.status());
+        assertEquals(lider.getId(), criada.aprovadorId());
+        assertNotNull(criada.dataFimExibicao());
+
+        NoticiaPaginadaResponse listagem = noticiaService.listar(grupo.getId(), null, null, null, null, 1, 10, PESQUISADOR_EMAIL);
+        assertEquals(1, listagem.totalElements());
+        assertEquals(0, noticiaService.listarPendentes(grupo.getId(), null, 1, 10, LIDER_EMAIL).totalElements());
+    }
+
+    @Test
     void listaPendentesRetornaSomentePendentesDoGrupo() {
         criarComoPesquisador("Pendente 1", null);
         NoticiaResponse segunda = criarComoPesquisador("Pendente 2", null);
